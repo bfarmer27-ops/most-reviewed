@@ -1,0 +1,21 @@
+{
+  "readDate": "2026-12-09",
+  "checked": {},
+  "restaurantRule": "A place counts as a restaurant when Google's own label for it is a kind of restaurant.",
+  "dallasRule": "A place counts as Dallas when the address Google shows for it says Dallas, TX.",
+  "lists": {
+    "earth/all": [
+      {"rank": 1, "name": "Trevi Fountain", "kind": "Fountain", "place": "Rome, Italy", "address": "Piazza di Trevi, 00187 Roma RM, Italy", "rating": 4.7, "reviews": 534874, "lat": 41.9009325, "lng": 12.483313, "url": "https://www.google.com/maps?cid=17759648132674796470"},
+      {"rank": 2, "name": "Colosseum", "kind": "Historical landmark", "place": "Rome, Italy", "address": "P.za del Colosseo, 1, 00184 Roma RM, Italy", "rating": 4.8, "reviews": 515797, "lat": 41.8902102, "lng": 12.4922309, "url": "https://www.google.com/maps?cid=2950359333223072708"},
+      {"rank": 3, "name": "Eiffel Tower", "kind": "Historical landmark", "place": "Paris, France", "address": "Av. Gustave Eiffel, 75007 Paris, France", "rating": 4.7, "reviews": 502588, "lat": 48.8583701, "lng": 2.2944813, "url": "https://www.google.com/maps?cid=10222232094831998944"},
+      {"rank": 4, "name": "Al Masjid-e-Nabawi", "kind": "Mosque", "place": "Medina, Saudi Arabia", "address": "Al Haram, Madinah 42311, Saudi Arabia", "rating": 4.9, "reviews": 410376, "lat": 24.4674061, "lng": 39.6110589, "url": "https://www.google.com/maps?cid=4164084360606748207"},
+      {"rank": 5, "name": "Louvre Museum", "kind": "Art museum", "place": "Paris, France", "address": "75001 Paris, France", "rating": 4.7, "reviews": 384696, "lat": 48.8606111, "lng": 2.337644, "url": "https://www.google.com/maps?cid=13363865620386383060"},
+      {"rank": 6, "name": "Basilica of the Sagrada Familia", "kind": "Basilica", "place": "Barcelona, Spain", "address": "Carrer de Mallorca, 401, Eixample, 08013 Barcelona, Spain", "rating": 4.8, "reviews": 342077, "lat": 41.4036299, "lng": 2.1743558, "url": "https://www.google.com/maps?cid=11229913421514525008"},
+      {"rank": 7, "name": "Disneyland Paris", "kind": "Theme park", "place": "Coupvray, France", "address": "Bd de Parc, 77700 Coupvray, France", "rating": 4.5, "reviews": 329044, "lat": 48.8626545, "lng": 2.7897055, "url": "https://www.google.com/maps?cid=6339652977901495904"},
+      {"rank": 8, "name": "Constitution Plaza", "kind": "Plaza", "place": "Mexico City, Mexico", "address": "Pl. de la Constitución S/N, Centro Histórico, Cuauhtémoc, 06010 Ciudad de México, CDMX, Mexico", "rating": 4.7, "reviews": 326729, "lat": 19.432642, "lng": -99.1333215, "url": "https://www.google.com/maps?cid=5548166858216125964"}
+    ],
+    "earth/restaurants": [],
+    "dallas/all": [],
+    "dallas/restaurants": []
+  }
+}
