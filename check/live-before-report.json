@@ -1,0 +1,101 @@
+{
+ "label": "live-before",
+ "base": "https://bfarmer27-ops.github.io/most-reviewed/",
+ "mode": "shots",
+ "started": "2026-12-10T03:24:59.142Z",
+ "browser": "chromium 158.0.8127.88",
+ "fixInPage": false,
+ "views": [
+  {
+   "screen": "phone",
+   "route": "dallas/restaurants",
+   "httpStatus": 200,
+   "ready": true,
+   "settled": true,
+   "hash": "#/dallas/restaurants",
+   "title": "The ten most-reviewed restaurants in Dallas",
+   "readDate": "Counts read December 10, 2026",
+   "rowCount": 10,
+   "rows": [
+    "1 | Kitchen + Kocktails | Soul food restaurant | 23,298 | 4.7",
+    "2 | Shivas Bar and Grill | Indian restaurant | 19,386 | 4.9",
+    "3 | Terry Black's Barbecue | Barbecue restaurant | 15,766 | 4.7",
+    "4 | Y.O. Ranch Steakhouse | Steak house | 14,929 | 4.8",
+    "5 | JOEY Dallas | Restaurant | 12,430 | 4.9",
+    "6 | Rj Mexican Cuisine | Mexican restaurant | 12,158 | 4.8",
+    "7 | Namak Indian Cuisine | Indian restaurant | 10,729 | 4.8",
+    "8 | The Woolworth | Restaurant | 10,492 | 4.9",
+    "9 | STK Steakhouse | Steak house | 9,825 | 4.7",
+    "10 | The Original Pancake House DFW | Breakfast restaurant | 9,502 | 4.8"
+   ],
+   "mapCanvas": true,
+   "links": 10,
+   "placeIdLinks": 10,
+   "sideScroll": false,
+   "pins": [
+    "1 near at 200,406 top=span.pin__dot low=span.pin__dot",
+    "2 near at 175,379 top=span.pin__dot low=span.pin__body",
+    "3 near at 230,398 top=span.pin__dot low=span.pin__dot",
+    "4 near at 132,433 top=span.pin__dot low=button.grab",
+    "5 near at 245,108 top=span.pin__dot low=span.pin__dot",
+    "6 near at 141,401 top=span.pin__dot low=span.pin__dot",
+    "7 near at 162,440 top=button.grab low=button.grab",
+    "8 near at 170,409 top=span.pin__dot low=span.pin__dot",
+    "9 near at 147,369 top=span.pin__dot low=span.pin__dot",
+    "10 near at 175,328 top=span.pin__dot low=span.pin__dot"
+   ]
+  },
+  {
+   "screen": "phone",
+   "route": "dallas/all",
+   "httpStatus": 200,
+   "ready": true,
+   "settled": true,
+   "hash": "#/dallas/all",
+   "title": "The ten most-reviewed places in Dallas",
+   "readDate": "Counts read December 10, 2026",
+   "rowCount": 10,
+   "rows": [
+    "1 | The Dallas World Aquarium | Aquarium | 29,871 | 4.4",
+    "2 | The Dallas Arboretum and Botanical Garden | Botanical garden | 27,681 | 4.7",
+    "3 | Dallas Zoo | Zoo | 24,644 | 4.5",
+    "4 | Galleria Dallas | Shopping mall | 23,536 | 4.5",
+    "5 | Kitchen + Kocktails | Soul food restaurant | 23,298 | 4.7",
+    "6 | Perot Museum of Nature and Science | Science museum | 21,295 | 4.7",
+    "7 | Reunion Tower | Observation deck | 20,610 | 4.7",
+    "8 | NorthPark Center | Shopping mall | 20,040 | 4.6",
+    "9 | Shivas Bar and Grill | Indian restaurant | 19,386 | 4.9",
+    "10 | Klyde Warren Park | Park | 19,141 | 4.7"
+   ],
+   "mapCanvas": true,
+   "links": 10,
+   "placeIdLinks": 10,
+   "sideScroll": false,
+   "pins": [
+    "1 near at 107,352 top=span.pin__dot low=span.pin__dot",
+    "2 near at 265,279 top=span.pin__dot low=span.pin__dot",
+    "3 near at 131,412 top=span.pin__dot low=span.pin__dot",
+    "4 near at 125,108 top=span.pin__dot low=span.pin__dot",
+    "5 near at 188,353 top=span.pin__dot low=span.pin__dot",
+    "6 near at 152,309 top=span.pin__dot low=span.pin__dot",
+    "7 near at 146,372 top=span.pin__dot low=span.pin__dot",
+    "8 near at 187,207 top=span.pin__dot low=span.pin__dot",
+    "9 near at 130,332 top=span.pin__dot low=span.pin__dot",
+    "10 near at 159,343 top=span.pin__dot low=span.pin__dot"
+   ]
+  }
+ ],
+ "about": [],
+ "clicks": [],
+ "desktopTools": [],
+ "phoneBar": [],
+ "consoleErrors": [],
+ "badResponses": [],
+ "failedRequests": [],
+ "cancelledRequests": 0,
+ "pictures": [
+  "live-before-phone-dallas-restaurants.jpg",
+  "live-before-phone-dallas-all.jpg"
+ ],
+ "ended": "2026-12-10T03:25:11.095Z"
+}
