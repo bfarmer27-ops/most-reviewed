@@ -4,7 +4,7 @@ import { buildStyle } from './map-style.js';
 const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
 const el = {
-  map: $('map'), halo: $('halo'), panel: $('panel'), grab: $('grab'),
+  map: $('map'), far: $('far'), halo: $('halo'), panel: $('panel'), grab: $('grab'),
   segView: $('segView'), segFilter: $('segFilter'), scroller: $('scroller'),
   title: $('title'), dek: $('dek'), list: $('list'), status: $('status'), readDate: $('readDate'),
   aboutBtn: $('aboutBtn'), about: $('about'), aboutBody: $('aboutBody'), themeBtn: $('themeBtn'),
@@ -142,7 +142,10 @@ function syncSelection() {
     row.querySelector('.row__hit').setAttribute('aria-expanded', String(on));
     row.querySelector('.row__more').toggleAttribute('inert', !on);
   }
-  for (const pin of state.pins) pin.el.classList.toggle('is-active', pin.rank === state.rank);
+  for (const pin of state.pins) {
+    pin.el.classList.toggle('is-active', pin.rank === state.rank);
+    pin.farEl.classList.toggle('is-active', pin.rank === state.rank);
+  }
   const n = items().length || 10;
   el.placeCount.textContent = state.rank ? state.rank + ' of ' + n : '';
   el.resetView.disabled = false;
@@ -159,7 +162,8 @@ function revealRow(rank) {
     else if (r.bottom > s.bottom - 8) el.scroller.scrollBy({ top: Math.min(r.top - s.top - 8, r.bottom - s.bottom + 12), behavior: mqReduce.matches ? 'auto' : 'smooth' });
   };
   setTimeout(go, 60);
-  setTimeout(go, 500);
+  setTimeout(go, 520);
+  setTimeout(go, 1000);
 }
 
 /* ---------------------------------------------------------------- hover link between rows and pins */
@@ -167,7 +171,10 @@ function setHot(rank) {
   if (state.hot === rank) return;
   state.hot = rank;
   for (const row of el.list.querySelectorAll('.row')) row.classList.toggle('is-hot', rank != null && Number(row.dataset.rank) === rank);
-  for (const pin of state.pins) pin.el.classList.toggle('is-hot', rank != null && (pin.rank === rank || (pin.members && pin.members.includes(rank))) && !pin.el.classList.contains('is-merged'));
+  for (const pin of state.pins) {
+    pin.el.classList.toggle('is-hot', pin.rank === rank);
+    pin.farEl.classList.toggle('is-hot', pin.rank === rank);
+  }
 }
 
 /* ---------------------------------------------------------------- phone sheet */
@@ -344,7 +351,7 @@ function overviewCamera() {
   if (state.view === 'earth' || !list.length) {
     const c = list.length ? globeCentre(list) : { lat: 24, lng: 20 };
     const area = freeArea(p);
-    const r = Math.max(70, Math.min(area.w, area.h) * (isPhone() ? 0.455 : 0.43));
+    const r = Math.max(70, Math.min(area.w, area.h) * (isPhone() ? 0.44 : 0.43));
     const d = 1.5 * window.innerHeight;
     const R = (r * r + r * Math.sqrt(r * r + d * d)) / d;
     const zoom = Math.log2((R * 2 * Math.PI * Math.cos(c.lat * RAD)) / 512);
@@ -405,52 +412,59 @@ function refit(ms) {
 
 /* ---------------------------------------------------------------- pins */
 function clearPins() {
-  for (const pin of state.pins) pin.marker.remove();
+  for (const pin of state.pins) { pin.marker.remove(); pin.farEl.remove(); }
   state.pins = [];
+}
+
+const PIN_HTML = '<span class="pin__stem"></span><span class="pin__body"><span class="pin__dot"></span><span class="pin__tag"></span></span>';
+
+function makePin(p, i, far) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = far ? 'pin pin--far' : 'pin';
+  b.tabIndex = -1;
+  b.style.setProperty('--i', String(i));
+  b.dataset.rank = String(p.rank);
+  b.innerHTML = PIN_HTML;
+  b.querySelector('.pin__dot').textContent = String(p.rank);
+  b.querySelector('.pin__tag').innerHTML = esc(p.name) + '<small>' + (far ? 'On the far side of the globe' : fmt.format(p.reviews) + ' reviews') + '</small>';
+  b.setAttribute('aria-label', 'Number ' + p.rank + ': ' + p.name + (far ? ', on the far side of the globe' : ''));
+  b.addEventListener('click', (e) => { e.stopPropagation(); select(p.rank, { push: true }); });
+  b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') setHot(p.rank); });
+  b.addEventListener('pointerleave', () => setHot(null));
+  return b;
 }
 
 function renderPins() {
   clearPins();
   if (!state.map || !window.maplibregl) return;
   for (const [i, p] of items().entries()) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pin';
-    b.tabIndex = -1;
-    b.style.setProperty('--i', String(i));
-    b.dataset.rank = String(p.rank);
-    b.innerHTML = '<span class="pin__dot"></span><span class="pin__tag"></span>';
-    const pin = { rank: p.rank, item: p, el: b, lngLat: [p.lng, p.lat], sig: '', members: [p.rank], marker: null };
+    const b = makePin(p, i, false);
+    const f = makePin(p, i, true);
+    f.hidden = true;
+    el.far.appendChild(f);
+    const pin = { rank: p.rank, item: p, el: b, farEl: f, stem: b.firstChild, lngLat: [p.lng, p.lat], marker: null };
     pin.marker = new window.maplibregl.Marker({ element: b, anchor: 'center', opacityWhenCovered: '0' }).setLngLat(pin.lngLat).addTo(state.map);
-    b.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (pin.members.length > 1) openGroup(pin.members);
-      else select(p.rank, { push: true });
-    });
-    b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') setHot(p.rank); });
-    b.addEventListener('pointerleave', () => setHot(null));
     state.pins.push(pin);
   }
   layoutPins();
   syncSelection();
 }
 
-function paintPin(pin) {
-  const dot = pin.el.firstChild;
-  const tag = pin.el.lastChild;
-  const m = pin.members;
-  if (m.length === 1) {
-    dot.textContent = String(pin.rank);
-    tag.innerHTML = esc(pin.item.name) + '<small>' + fmt.format(pin.item.reviews) + ' reviews</small>';
-    pin.el.setAttribute('aria-label', 'Number ' + pin.rank + ': ' + pin.item.name);
-  } else {
-    const shown = m.slice(0, 3).join('<i></i>');
-    dot.innerHTML = shown + (m.length > 3 ? '<i></i>+' + (m.length - 3) : '');
-    tag.innerHTML = m.length + ' places close together<small>Zoom in to tell them apart</small>';
-    pin.el.setAttribute('aria-label', m.length + ' places close together: numbers ' + m.join(', '));
-  }
+// The circle the globe draws on the screen, or null once the camera is close to the ground.
+function globeDisc() {
+  const map = state.map;
+  const z = map.getZoom();
+  if (z > 4.9) return null;
+  const c = map.getCenter();
+  const s = map.project(c);
+  const d = (map.transform && map.transform.cameraToCenterDistance) || 1.5 * map.getCanvas().clientHeight;
+  const R = (512 * Math.pow(2, z)) / (2 * Math.PI * Math.cos(c.lat * RAD));
+  return { x: s.x, y: s.y, r: (d * R) / Math.sqrt(d * d + 2 * d * R), lat: c.lat, lng: c.lng, z };
 }
 
+// Pins that would sit on top of each other are nudged apart, each on a thin stem back to its true spot.
+// A place on the far side of the globe gets a hollow pin on the globe's rim, in the direction it lies.
 let pinFrame = 0;
 function layoutPins() {
   pinFrame = 0;
@@ -458,41 +472,74 @@ function layoutPins() {
   if (!map || !state.pins.length) return;
   const w = window.innerWidth;
   const tr = map.transform;
-  const leads = [];
+  const disc = globeDisc();
+  const rim = disc && disc.z < 4.3 ? disc : null;
+  const turn = map.getBearing() * RAD;
+  const live = [];
   for (const pin of state.pins) {
     let hidden = false;
     try { hidden = !!(tr && tr.isLocationOccluded && tr.isLocationOccluded(new window.maplibregl.LngLat(pin.lngLat[0], pin.lngLat[1]))); } catch (_) {}
     const s = map.project(pin.lngLat);
-    pin.x = s.x;
-    pin.y = s.y;
-    pin.host = null;
-    pin.next = [pin.rank];
-    if (hidden) continue;
-    if (pin.rank !== state.rank) {
-      const host = leads.find((l) => l.rank !== state.rank && (l.x - pin.x) ** 2 + (l.y - pin.y) ** 2 < 729);
-      if (host) { host.next.push(pin.rank); pin.host = host; continue; }
+    pin.ax = s.x;
+    pin.ay = s.y;
+    pin.far = false;
+    pin.gone = false;
+    if (hidden) {
+      if (!rim) { pin.gone = true; pin.farEl.hidden = true; continue; }
+      const dLng = (pin.lngLat[0] - rim.lng) * RAD;
+      const la = rim.lat * RAD;
+      const lb = pin.lngLat[1] * RAD;
+      const th = Math.atan2(Math.sin(dLng) * Math.cos(lb), Math.cos(la) * Math.sin(lb) - Math.sin(la) * Math.cos(lb) * Math.cos(dLng)) - turn;
+      pin.ax = rim.x + rim.r * Math.sin(th);
+      pin.ay = rim.y - rim.r * Math.cos(th);
+      pin.far = true;
     }
-    leads.push(pin);
+    pin.x = pin.ax;
+    pin.y = pin.ay;
+    live.push(pin);
+  }
+  for (let k = 0; k < 48; k++) {
+    let moved = false;
+    for (let i = 0; i < live.length; i++) {
+      for (let j = i + 1; j < live.length; j++) {
+        const a = live[i];
+        const b = live[j];
+        const gap = a.rank === state.rank || b.rank === state.rank ? 37 : 31;
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let d = Math.hypot(dx, dy);
+        if (d >= gap - 0.25) continue;
+        if (d < 0.5) { const t = (i * 7 + j * 3) * 0.9; dx = Math.cos(t); dy = Math.sin(t); d = 1; }
+        const push = (gap - d) / 2;
+        a.x -= (dx / d) * push; a.y -= (dy / d) * push;
+        b.x += (dx / d) * push; b.y += (dy / d) * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
   }
   for (const pin of state.pins) {
-    pin.el.classList.toggle('is-merged', !!pin.host);
+    if (pin.gone) continue;
+    const dx = pin.x - pin.ax;
+    const dy = pin.y - pin.ay;
+    pin.farEl.hidden = !pin.far;
+    if (pin.far) {
+      pin.farEl.style.transform = 'translate(' + pin.x.toFixed(1) + 'px,' + pin.y.toFixed(1) + 'px)';
+      pin.farEl.classList.toggle('pin--flip', pin.x > w - 250);
+      continue;
+    }
+    const len = Math.hypot(dx, dy);
+    pin.el.style.setProperty('--dx', dx.toFixed(1) + 'px');
+    pin.el.style.setProperty('--dy', dy.toFixed(1) + 'px');
+    pin.el.classList.toggle('pin--moved', len > 21);
+    pin.stem.style.width = len.toFixed(1) + 'px';
+    pin.stem.style.transform = 'rotate(' + Math.atan2(dy, dx).toFixed(4) + 'rad)';
     pin.el.classList.toggle('pin--flip', pin.x > w - 250);
-    const sig = pin.next.join(',');
-    pin.members = pin.next;
-    if (sig !== pin.sig) { pin.sig = sig; paintPin(pin); }
   }
 }
 
 function queuePins() {
   if (!pinFrame) pinFrame = requestAnimationFrame(layoutPins);
-}
-
-function openGroup(members) {
-  const list = items().filter((p) => members.includes(p.rank));
-  if (!list.length) return;
-  const cam = fitCamera(list, pad(), isPhone() ? 70 : 150, 15);
-  cam.zoom = Math.max(cam.zoom, state.map.getZoom() + 1.2);
-  go(cam);
 }
 
 /* ---------------------------------------------------------------- the glow behind the globe */
@@ -704,6 +751,12 @@ function startMap() {
   }
   state.map = map;
   map.addControl(new window.maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+  const foldCredit = () => {
+    const a = isPhone() && el.map.querySelector('.maplibregl-ctrl-attrib');
+    if (a) { a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open'); }
+  };
+  foldCredit();
+  map.once('load', foldCredit);
   if (map.touchZoomRotate && map.touchZoomRotate.disableRotation) map.touchZoomRotate.disableRotation();
   if (map.touchPitch && map.touchPitch.disable) map.touchPitch.disable();
 
@@ -751,12 +804,15 @@ async function init() {
   }
   renderHead();
   renderList();
-  if (u.rank && itemAt(u.rank)) {
-    state.rank = u.rank;
+  if (u.rank && itemAt(u.rank)) state.rank = u.rank;
+  syncSelection();
+  if (state.rank) {
     if (isPhone()) setSheet('place');
     else el.panel.dataset.sheet = 'place';
   }
-  syncSelection();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (isPhone() && state.sheet === 'place') { setSheet('place'); refit(0); } });
+  }
   startMap();
   if (state.rank) revealRow(state.rank);
 }

@@ -10,7 +10,11 @@
   <meta property="og:title" content="Most Reviewed: the ten most-reviewed places on Earth and in Dallas">
   <meta property="og:description" content="The ten places with the most Google Maps reviews on Earth and in Dallas, on one map.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="share.jpg">
+  <meta property="og:url" content="https://bfarmer27-ops.github.io/most-reviewed/">
+  <meta property="og:image" content="https://bfarmer27-ops.github.io/most-reviewed/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +36,6 @@
   <a class="skip" href="#list">Skip to the list of places</a>
 
   <div class="stage" aria-hidden="true"><div class="halo" id="halo"></div></div>
-  <div id="map" class="map" role="application" aria-label="Map of the places in the list"></div>
 
   <header class="masthead">
     <p class="brand"><span class="brand__mark" aria-hidden="true"></span>Most Reviewed</p>
@@ -102,6 +105,9 @@
       </footer>
     </div>
   </main>
+
+  <div id="map" class="map" role="application" aria-label="Map of the places in the list"></div>
+  <div class="far" id="far"></div>
 
   <dialog class="about" id="about" aria-labelledby="aboutTitle">
     <form method="dialog" class="about__close">
