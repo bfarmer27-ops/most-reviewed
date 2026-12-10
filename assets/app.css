@@ -1207,6 +1207,9 @@ svg {
   .row__back {
     display: none;
   }
+  .pin__tag {
+    max-width: 41vw;
+  }
 
   .about {
     padding: 28px 22px 24px;
