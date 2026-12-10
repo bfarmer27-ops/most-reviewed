@@ -222,6 +222,7 @@ function setSheet(name) {
   const tall = name === 'full';
   el.grab.setAttribute('aria-expanded', String(tall));
   el.grab.setAttribute('aria-label', name === 'place' ? 'Show the whole list' : tall ? 'Make the list shorter' : 'Make the list taller');
+  queuePins(); // the free part of the map changed height, so the nudged pins are placed again
 }
 
 function cycleSheet() {
@@ -498,6 +499,15 @@ function layoutPins() {
     pin.y = pin.ay;
     live.push(pin);
   }
+  // A nudged pin stays in the free part of the map: not under the list, and on a phone not in the
+  // 18px strip above the list where the handle takes the touches (.grab::before in app.css).
+  // A pin is never held back from its own true spot, so the map can still be moved freely.
+  const free = pad();
+  const air = 17;
+  const minX = free.left + air;
+  const maxX = w - free.right - air;
+  const minY = free.top + air;
+  const maxY = window.innerHeight - free.bottom - (isPhone() ? 18 : 0) - air;
   for (let k = 0; k < 48; k++) {
     let moved = false;
     for (let i = 0; i < live.length; i++) {
@@ -517,6 +527,10 @@ function layoutPins() {
       }
     }
     if (!moved) break;
+    for (const pin of live) {
+      pin.x = clamp(pin.x, Math.min(minX, pin.ax), Math.max(maxX, pin.ax));
+      pin.y = clamp(pin.y, Math.min(minY, pin.ay), Math.max(maxY, pin.ay));
+    }
   }
   for (const pin of state.pins) {
     if (pin.gone) continue;
