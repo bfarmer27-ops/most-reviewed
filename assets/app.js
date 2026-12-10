@@ -109,7 +109,7 @@ function rowHtml(p, i, top) {
       '<span class="row__bar" aria-hidden="true"><span></span></span>' +
       '<div class="row__more" id="more-' + p.rank + '" inert><div>' +
         '<dl class="facts">' +
-          '<div><dt>Kind of place</dt><dd>' + esc(p.kind) + '</dd></div>' +
+          (state.view === 'earth' ? '<div><dt>Kind of place</dt><dd>' + esc(p.kind) + '</dd></div>' : '') +
           '<div><dt>Average rating</dt><dd>' + (rating ? rating + ' out of 5' : 'Not shown') + '</dd></div>' +
           '<div class="wide"><dt>Where</dt><dd>' + esc(p.address || p.place) + '</dd></div>' +
         '</dl>' +
