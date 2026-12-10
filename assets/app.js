@@ -633,7 +633,7 @@ function aboutHtml() {
     '<p>Each number is the count of reviews that Google Maps showed for that place on ' + esc(longDate(d.readDate)) + '. People add reviews every day, so the number on Google is a little higher by now.</p>' +
     '<h3>How the ten were picked</h3>' +
     '<p>Google does not publish a list of its most-reviewed places. So this page started from a long list of likely places, read the live count for every one of them from Google, and kept the ten highest.</p>' +
-    '<p>Place pages read from Google: ' + n('world') + ' around the world and ' + n('dallas') + ' in and around Dallas. Some places were read more than once. Restaurants are picked from these by Google’s own category label. A place that was never read cannot show up here. A few well-known squares and waterfronts, such as Taksim Square in Istanbul and Puerta del Sol in Madrid, show no review count on Google’s public map page, so they could not be ranked.</p>' +
+    '<p>Place pages read from Google: ' + n('world') + ' around the world and ' + n('dallas') + ' in and around Dallas. Some places were read more than once. Restaurants are picked from these by Google’s own category label. A place that was never read cannot show up here. A whole neighborhood or waterfront, such as the Bishop Arts District in Dallas or the Jeddah Corniche, has no single review count on Google, so only the single places inside it can be ranked.</p>' +
     '<h3>What counts as a restaurant</h3>' +
     '<p>' + esc(d.restaurantRule || 'A place counts as a restaurant when Google’s own label for it is a kind of restaurant.') + '</p>' +
     '<h3>What counts as Dallas</h3>' +
